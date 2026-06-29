@@ -16,17 +16,22 @@ const App = () => {
 
   if (loading) {
     return (
-      <div className="fixed inset-0 bg-gray-900 flex items-center justify-center">
-        <div className="text-4xl font-bold text-white animate-pulse">WS</div>
+      <div className="fixed inset-0 flex items-center justify-center bg-background">
+        <div className="font-serif text-5xl font-semibold text-brand animate-pulse">WS</div>
       </div>
     );
   }
 
   return (
-    <div className="bg-gray-100 min-h-screen">
+    <div className="bg-background min-h-screen">
+      {/* Coral editorial frame */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-50 border-[6px] border-brand md:border-8"
+      />
       <Cursor />
       <Header />
-      <main className="container mx-auto px-4 py-8">
+      <main>
         <About />
         <Experience />
         <Projects />

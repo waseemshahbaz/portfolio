@@ -6,37 +6,52 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  /* Subtle dotted grid backdrop for minimal sections */
+  .bg-dot-grid {
+    background-image: radial-gradient(
+      hsl(var(--foreground) / 0.06) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
 }
 
 @layer base {
   :root {
-    --font-sans: var(--font-geist-sans);
+    --font-sans: var(--font-work-sans);
+    --font-serif: var(--font-fraunces);
     --font-mono: var(--font-geist-mono);
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
+    /* Warm editorial palette — cream base, coral accent */
+    --background: 25 60% 96%;
+    --foreground: 30 14% 15%;
+    --card: 25 50% 98%;
+    --card-foreground: 30 14% 15%;
+    --popover: 25 50% 98%;
+    --popover-foreground: 30 14% 15%;
+    --primary: 30 14% 15%;
+    --primary-foreground: 25 60% 97%;
+    --secondary: 28 40% 92%;
+    --secondary-foreground: 30 14% 15%;
+    --muted: 28 40% 92%;
+    --muted-foreground: 28 9% 42%;
+    --accent: 28 40% 92%;
+    --accent-foreground: 30 14% 15%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
+    --border: 28 30% 86%;
+    --input: 28 30% 86%;
+    --ring: 12 75% 63%;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
+    /* Brand accent — warm coral */
+    --brand: 12 75% 63%;
+    --brand-foreground: 0 0% 100%;
+    --brand-soft: 14 75% 93%;
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -63,6 +78,9 @@
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
+    --brand: 12 80% 66%;
+    --brand-foreground: 0 0% 100%;
+    --brand-soft: 14 30% 16%;
     --border: 0 0% 14.9%;
     --input: 0 0% 14.9%;
     --ring: 0 0% 83.1%;
@@ -88,5 +106,39 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Custom coral cursor — augments the system cursor, disabled on touch */
+@media (pointer: fine) {
+  .cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 24px;
+    width: 24px;
+    border: 1.5px solid hsl(var(--brand));
+    border-radius: 9999px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 60;
+    transition: height 0.2s ease, width 0.2s ease, background-color 0.2s ease,
+      opacity 0.2s ease;
+  }
+  .cursor--clicked {
+    height: 16px;
+    width: 16px;
+    background-color: hsl(var(--brand) / 0.25);
+  }
+  .cursor--link-hovered {
+    height: 42px;
+    width: 42px;
+    background-color: hsl(var(--brand) / 0.12);
+  }
+}
+
+@media (pointer: coarse) {
+  .cursor {
+    display: none;
   }
 }
